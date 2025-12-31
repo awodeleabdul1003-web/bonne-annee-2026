@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Bonne Année 2026 - Famille Awodele</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at top, #0a0a2a, #000);
+        color: white;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-top: 60px;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px gold; }
+        to { text-shadow: 0 0 30px orange; }
+    }
+
+    .card {
+        max-width: 700px;
+        margin: 40px auto;
+        background: rgba(255,255,255,0.1);
+        padding: 30px;
+        border-radius: 20px;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    p {
+        font-size: 1.2em;
+        line-height: 1.7;
+    }
+
+    .names {
+        margin-top: 20px;
+        font-weight: bold;
+        color: gold;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+
+    footer {
+        margin-top: 30px;
+        font-size: 0.9em;
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<h1>🎉 Bonne Année 2026 🎉</h1>
+
+<div class="card">
+    <p>
+        En ce début de nouvelle année, nous rendons grâce à Dieu pour la vie, la famille et l’amour.
+    </p>
+
+    <p>
+        Que <strong>2026</strong> soit une année de santé, de paix, de réussite et de bénédictions
+        pour toute la famille <strong>Awodele</strong>.
+    </p>
+
+    <p>
+        🕊️ <strong>Paix à l’âme de notre père, Awodele Assane.</strong><br>
+        🤲 Que Dieu garde notre maman <strong>Missiratu Ayofe Momon</strong> longtemps parmi nous.
+    </p>
+
+    <div class="names">
+        Awodele Mohamed Zidane<br>
+        Awodele Abdul Qoyum
+    </div>
+</div>
+
+<footer>
+    Avec amour ❤️ – Famille Awodele
+</footer>
+
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let fireworks = [];
+
+function Firework() {
+    this.x = Math.random() * canvas.width;
+    this.y = canvas.height;
+    this.radius = Math.random() * 3 + 2;
+    this.color = `hsl(${Math.random()*360},100%,60%)`;
+    this.speed = Math.random() * 3 + 3;
+}
+
+Firework.prototype.update = function() {
+    this.y -= this.speed;
+};
+
+Firework.prototype.draw = function() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.fill();
+};
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (Math.random() < 0.1) fireworks.push(new Firework());
+
+    fireworks.forEach((fw, i) => {
+        fw.update();
+        fw.draw();
+        if (fw.y < 0) fireworks.splice(i, 1);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
